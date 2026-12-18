@@ -1,0 +1,482 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Priyanshu Khandelwal</title>
+<meta name="claude:search" content="Personal portfolio website of Priyanshu Khandelwal, a fresher frontend and full stack web developer from Surat, India. Hero with portrait and availability badge, key numbers, about section with a profile card styled like an API response, skills, three projects, testing approach, education, achievements and contact. Light and dark theme toggle. Also known as developer portfolio or resume website.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: slim sticky nav; hero = intro left, portrait right; key-numbers strip; sections as clean cards;
+   closing contact panel. Motif: a developer who tests (API-style labels, a real response card). */
+:root {
+  --bg: #F3F5F9;
+  --surface: #FFFFFF;
+  --surface-2: #EAEFF7;
+  --fg: #0E1A2F;
+  --muted: #526078;
+  --line: #D6DDEA;
+  --accent: #2347C5;
+  --accent-ink: #FFFFFF;
+  --accent-soft: rgba(35, 71, 197, 0.08);
+  --ok: #1B7F4B;
+  --ok-bg: #DDF3E6;
+  --code-key: #2347C5;
+  --code-str: #1B7F4B;
+  --shadow: 0 18px 40px -22px rgba(14, 26, 47, 0.35);
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B1220;
+    --surface: #121B2E;
+    --surface-2: #19243B;
+    --fg: #E6EBF5;
+    --muted: #96A3BB;
+    --line: #243250;
+    --accent: #86A2FF;
+    --accent-ink: #0B1220;
+    --accent-soft: rgba(134, 162, 255, 0.10);
+    --ok: #5FD392;
+    --ok-bg: #12301F;
+    --code-key: #86A2FF;
+    --code-str: #5FD392;
+    --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0B1220;
+  --surface: #121B2E;
+  --surface-2: #19243B;
+  --fg: #E6EBF5;
+  --muted: #96A3BB;
+  --line: #243250;
+  --accent: #86A2FF;
+  --accent-ink: #0B1220;
+  --accent-soft: rgba(134, 162, 255, 0.10);
+  --ok: #5FD392;
+  --ok-bg: #12301F;
+  --code-key: #86A2FF;
+  --code-str: #5FD392;
+  --shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 30;
+}
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--font-display); font-weight: 700; text-decoration: none; font-size: 1.05rem; white-space: nowrap; }
+.brand span { color: var(--accent); }
+.nav-links { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.nav-links a {
+  text-decoration: none; font-size: 0.9rem; color: var(--muted);
+  padding: 6px 10px; border-radius: 8px;
+}
+.nav-links a:hover { color: var(--fg); background: var(--surface-2); }
+.theme-btn {
+  font: inherit; font-size: 0.85rem; cursor: pointer; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin-left: 6px;
+}
+.theme-btn:hover { border-color: var(--accent); }
+@media (max-width: 720px) { .nav-links a { display: none; } }
+
+/* hero */
+.hero { padding-block: clamp(36px, 7vw, 80px) clamp(28px, 5vw, 48px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+.avail {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 500;
+  padding: 6px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok);
+}
+.avail i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: block; }
+.hero h1 { font-size: clamp(2.5rem, 6.6vw, 4.4rem); font-weight: 700; margin-top: 18px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .role { margin-top: 14px; font-size: 1.2rem; font-weight: 500; }
+.hero .lead { margin-top: 14px; max-width: 52ch; color: var(--muted); font-size: 1.05rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; cursor: pointer;
+  font: inherit; font-weight: 600; font-size: 0.95rem; padding: 11px 18px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+}
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(1.08); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; color: var(--muted); font-size: 0.9rem; }
+.meta-row span { display: inline-flex; align-items: center; gap: 8px; }
+.meta-row span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.portrait { position: relative; max-width: 440px; width: 100%; justify-self: end; }
+@media (max-width: 860px) { .portrait { justify-self: start; max-width: 380px; } }
+.portrait img {
+  display: block; width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; object-position: 50% 20%;
+  border-radius: 22px; border: 1px solid var(--line); box-shadow: var(--shadow); background: var(--surface-2);
+}
+.portrait .badge {
+  position: absolute; left: 16px; bottom: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+  font-size: 0.85rem;
+}
+.portrait .badge b { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.portrait .badge span { color: var(--muted); }
+
+/* key numbers */
+.numbers { border-block: 1px solid var(--line); background: var(--surface); }
+.numbers .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; padding-block: 0; }
+.num { padding: 22px 16px; border-right: 1px solid var(--line); }
+.num:last-child { border-right: 0; }
+@media (max-width: 640px) { .num:nth-child(2n) { border-right: 0; } .num:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
+.num b { display: block; font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.num span { color: var(--muted); font-size: 0.88rem; }
+
+/* sections */
+section.block { padding-block: clamp(40px, 6vw, 72px); }
+section.block + section.block { border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; }
+.sec-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); font-weight: 600; }
+
+.about-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+.about-grid p { font-size: 1.02rem; }
+.about-grid p + p { margin-top: 14px; }
+.about-grid .lead-p { color: var(--fg); }
+
+.resp { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; }
+.resp-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted);
+}
+.resp-bar b { color: var(--fg); font-weight: 500; }
+.status { font-weight: 500; color: var(--ok); background: var(--ok-bg); padding: 2px 8px; border-radius: 6px; }
+.resp pre {
+  margin: 0; padding: 16px 16px 18px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.75; color: var(--fg);
+}
+.k { color: var(--code-key); }
+.s { color: var(--code-str); }
+
+.stlc { margin-top: 40px; }
+.stlc h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
+.stlc > p { color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
+.stages { list-style: none; counter-reset: st; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stages li {
+  counter-increment: st; background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; font-size: 0.9rem; font-weight: 500;
+}
+.stages li::before { content: counter(st); display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 4px; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+.skill h3 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; transition: border-color .15s, transform .15s; }
+.project:hover { border-color: var(--accent); transform: translateY(-2px); }
+.project .tag { align-self: flex-start; font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+.project h3 { font-size: 1.35rem; font-weight: 600; }
+.project p { color: var(--muted); font-size: 0.95rem; }
+.project .chips { margin-top: auto; }
+
+.edu { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+.edu h3 { font-size: 1.2rem; font-weight: 600; }
+.edu .where { color: var(--muted); margin-top: 4px; }
+.edu .meta { font-family: var(--font-mono); font-size: 0.85rem; text-align: right; color: var(--muted); }
+.edu .meta b { display: block; color: var(--fg); font-weight: 500; }
+@media (max-width: 560px) { .edu { grid-template-columns: minmax(0, 1fr); } .edu .meta { text-align: left; } }
+
+.ach { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.ach li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.ach li:last-child { border-bottom: 0; }
+.ach .when { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); padding-top: 2px; }
+.ach .what b { font-weight: 600; }
+.ach .what span { display: block; color: var(--muted); font-size: 0.9rem; }
+@media (max-width: 600px) { .ach li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* contact panel */
+.contact-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 5vw, 44px); box-shadow: var(--shadow); }
+.contact-panel h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-top: 8px; }
+.contact-panel .sub { margin-top: 12px; color: var(--muted); max-width: 56ch; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 28px; }
+.c-item { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.c-item .lbl { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.c-item .val { font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.c-item .btn { align-self: flex-start; padding: 7px 12px; font-size: 0.85rem; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--muted); font-size: 0.88rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .project { transition: none; } .project:hover { transform: none; } }
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">priyanshu<span>.dev</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="avail"><i></i>Available for opportunities</span>
+        <h1>Priyanshu <em>Khandelwal</em></h1>
+        <p class="role">Frontend / Full Stack Web Developer (Fresher)</p>
+        <p class="lead">I build modern web applications with React.js and Next.js, and I bring a testing mindset to every feature: careful debugging, functional testing and clean, reliable code.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+        <div class="meta-row">
+          <span>Surat, Gujarat, India</span>
+          <span>B.Tech CSE, P P Savani University</span>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <img src="photo.jpg" alt="Portrait of Priyanshu Khandelwal" width="633" height="664" fetchpriority="high">
+        <div class="badge"><b>React.js · Next.js</b><span>Seeking internship / placement</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="numbers">
+    <div class="wrap">
+      <div class="num"><b>7.41</b><span>CGPA, up to 6th semester</span></div>
+      <div class="num"><b>3</b><span>Projects built</span></div>
+      <div class="num"><b>128</b><span>Google Cloud Arcade points</span></div>
+      <div class="num"><b>6</b><span>Certifications &amp; achievements</span></div>
+    </div>
+  </div>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">GET /about</p>
+        <h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p class="lead-p">I'm a B.Tech Computer Science Engineering student who enjoys turning ideas into working web applications with React.js and Next.js.</p>
+          <p>I developed RailVerse AI, an AI-based web application, and I have hands-on experience with REST APIs, SQL and Java. What sets my work apart is a testing mindset: I debug carefully, test functionality early and keep my code clean and reliable.</p>
+          <p>I'm currently looking for a Frontend / Full Stack Web Developer internship or a software development placement.</p>
+        </div>
+
+        <div class="resp" aria-label="Profile as an API response">
+          <div class="resp-bar">
+            <span><b>GET</b> /api/developer/priyanshu</span>
+            <span class="status">200 OK</span>
+          </div>
+<pre><code>{
+  <span class="k">"name"</span>: <span class="s">"Priyanshu Khandelwal"</span>,
+  <span class="k">"role"</span>: <span class="s">"Frontend / Full Stack Developer"</span>,
+  <span class="k">"location"</span>: <span class="s">"Surat, Gujarat"</span>,
+  <span class="k">"stack"</span>: [<span class="s">"React.js"</span>, <span class="s">"Next.js"</span>,
+            <span class="s">"JavaScript"</span>, <span class="s">"Java"</span>, <span class="s">"SQL"</span>],
+  <span class="k">"testing"</span>: [<span class="s">"Postman"</span>, <span class="s">"STLC"</span>,
+              <span class="s">"Functional testing"</span>],
+  <span class="k">"education"</span>: <span class="s">"B.Tech CSE, P P Savani University"</span>,
+  <span class="k">"lookingFor"</span>: <span class="s">"Internship / placement"</span>
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="stlc">
+        <h3>How I approach testing</h3>
+        <p>Quality runs through my development work. These are the stages of the Software Testing Life Cycle (STLC) that I work with.</p>
+        <ol class="stages">
+          <li>Requirement analysis</li>
+          <li>Test planning</li>
+          <li>Test case design</li>
+          <li>Environment setup</li>
+          <li>Test execution</li>
+          <li>Test closure</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">GET /skills</p>
+        <h2>Technical skills</h2>
+      </div>
+      <div class="skills">
+        <div class="skill"><h3>Frontend</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">React.js</span><span class="chip">Next.js</span></div></div>
+        <div class="skill"><h3>Backend &amp; APIs</h3><div class="chips"><span class="chip">REST APIs</span><span class="chip">HTTP Methods</span><span class="chip">Status Codes</span><span class="chip">API Testing with Postman</span></div></div>
+        <div class="skill"><h3>Databases</h3><div class="chips"><span class="chip">SQL Queries</span><span class="chip">Database Operations</span><span class="chip">Data Validation</span></div></div>
+        <div class="skill"><h3>Programming languages</h3><div class="chips"><span class="chip">JavaScript</span><span class="chip">Java</span></div></div>
+        <div class="skill"><h3>Quality &amp; debugging</h3><div class="chips"><span class="chip">Functional Testing</span><span class="chip">Test Case Design</span><span class="chip">Bug Identification</span><span class="chip">STLC</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">GET /projects</p>
+        <h2>Projects</h2>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <span class="tag">Web app · AI</span>
+          <h3>RailVerse AI</h3>
+          <p>An AI-based web application designed and developed with Next.js and React.js.</p>
+          <div class="chips"><span class="chip">Next.js</span><span class="chip">React.js</span><span class="chip">AI</span></div>
+        </article>
+        <article class="project">
+          <span class="tag">Tool · Testing + AI</span>
+          <h3>Nova PDF Validator</h3>
+          <p>A tool that validates PDF documents against defined checks, bringing software testing concepts together with AI.</p>
+          <div class="chips"><span class="chip">PDF validation</span><span class="chip">Software testing</span><span class="chip">AI</span></div>
+        </article>
+        <article class="project">
+          <span class="tag">IoT · Embedded</span>
+          <h3>Smart Shoe Monitor</h3>
+          <p>An IoT and embedded systems monitoring project built on the ESP32 microcontroller.</p>
+          <div class="chips"><span class="chip">ESP32</span><span class="chip">IoT</span><span class="chip">Embedded systems</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">GET /education</p>
+        <h2>Education</h2>
+      </div>
+      <div class="edu">
+        <div>
+          <h3>Bachelor of Technology, Computer Science Engineering</h3>
+          <p class="where">P P Savani University, Surat</p>
+        </div>
+        <div class="meta"><b>2024 – Present</b>CGPA 7.41 (up to 6th semester)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="achievements">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">GET /achievements</p>
+        <h2>Certifications &amp; achievements</h2>
+      </div>
+      <ul class="ach">
+        <li><span class="when">28 Nov 2026</span><div class="what"><b>Google Student Ambassador Program</b><span>Game On: Imagine the Impossible. Created an original game concept using Gemini and Nano Banana.</span></div></li>
+        <li><span class="when">Jun – Aug 2026</span><div class="what"><b>Cisco AICTE Virtual Internship in Artificial Intelligence</b><span>Cisco Networking Academy</span></div></li>
+        <li><span class="when">2026</span><div class="what"><b>Google Cloud Arcade</b><span>128 Arcade Points, Legend Prize Tier</span></div></li>
+        <li><span class="when">18 Sept 2025</span><div class="what"><b>Internal Hackathon, Preliminary Round for SIH 2025</b><span>P P Savani University</span></div></li>
+        <li><span class="when">16 Sept 2025</span><div class="what"><b>Certificate of Creative Excellence</b><span>Tech Globe Fest and Engineer's Day Decoration Committee</span></div></li>
+        <li><span class="when">18 July 2025</span><div class="what"><b>MSME Idea Hackathon 5.0 Awareness Session</b><span>Organized by IIC, SSIP and EBC, P P Savani University</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact-panel">
+        <p class="eyebrow">POST /contact</p>
+        <h2>Let's work together</h2>
+        <p class="sub">Hiring for a Frontend / Full Stack Web Developer internship or a software development role? I'd love to hear from you.</p>
+        <div class="contact-grid">
+          <div class="c-item"><span class="lbl">Email</span><span class="val" id="vEmail">priyanshu.khandelwal16@gmail.com</span><button class="btn" type="button" data-copy="vEmail">Copy email</button></div>
+          <div class="c-item"><span class="lbl">Phone</span><span class="val" id="vPhone">+91 9998303426</span><button class="btn" type="button" data-copy="vPhone">Copy number</button></div>
+          <div class="c-item"><span class="lbl">LinkedIn</span><span class="val">linkedin.com/in/priyanshu-khandelwal</span><a class="btn" href="https://linkedin.com/in/priyanshu-khandelwal" target="_blank" rel="noopener">Open LinkedIn</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Priyanshu Khandelwal · Surat, Gujarat, India</span>
+    <span>React.js · Next.js · Testing mindset</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  try {
+    var saved = localStorage.getItem('pk-theme');
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  function isDark() {
+    var t = root.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function label() { btn.textContent = isDark() ? 'Light mode' : 'Dark mode'; }
+  label();
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('pk-theme', next); } catch (e) {}
+    label();
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('data-copy'));
+      var original = b.textContent;
+      function done(msg) { b.textContent = msg; setTimeout(function () { b.textContent = original; }, 1600); }
+      function select() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        done('Selected, now copy');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(el.textContent.trim()).then(function () { done('Copied'); }, select);
+      } else { select(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
